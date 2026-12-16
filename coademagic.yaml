@@ -9,13 +9,14 @@ workflows:
       java: 17
 
     scripts:
-      - name: Check project files
+      - name: Generate Gradle wrapper
         script: |
-          echo "Checking OmniOffice project..."
-          ls -la
-      - name: Build Android APK
+          gradle wrapper --gradle-version 8.7
+
+      - name: Build debug APK
         script: |
-          gradle assembleDebug
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
     artifacts:
       - app/build/outputs/apk/debug/*.apk
