@@ -38,11 +38,12 @@ public class MainActivity extends Activity {
         subtitle.setPadding(0, 8, 0, 28);
         root.addView(subtitle);
 
-        addButton(root, "Browse files", this::openFiles);
-        addButton(root, "Recent files", this::openFiles);
-        addButton(root, "Documents", this::openFiles);
-        addButton(root, "Images", this::openFiles);
-        addButton(root, "Downloads", this::openFiles);
+        addButton(root, "Browse files", v -> openFiles());
+addButton(root, "Recent files", v -> openFiles());
+addButton(root, "Documents", v -> openFiles());
+addButton(root, "Images", v -> openFiles());
+addButton(root, "Downloads", v -> openFiles());
+
 
         setContentView(root);
     }
